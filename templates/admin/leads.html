@@ -1,0 +1,29 @@
+{% extends "admin/_base.html" %}
+{% block content %}
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+  <div>
+    <h1 class="admin-h1">Leads</h1>
+    <p class="admin-sub" style="margin-bottom:0">Everyone who requested a deck, newest first.</p>
+  </div>
+  {% if leads %}<a href="{{ url_for('admin_leads_csv') }}" class="btn btn-dark btn-sm">Export CSV</a>{% endif %}
+</div>
+
+<div class="card" style="margin-top:26px">
+  {% if leads %}
+  <table class="data-table">
+    <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Brand</th><th>Date (UTC)</th></tr></thead>
+    <tbody>
+      {% for l in leads %}
+      <tr>
+        <td>{{ l.name }}</td><td>{{ l.email }}</td><td>{{ l.phone }}</td>
+        <td>{{ l.brand_requested }}</td>
+        <td>{{ l.created_at.strftime('%d %b %Y, %H:%M') }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">No leads yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

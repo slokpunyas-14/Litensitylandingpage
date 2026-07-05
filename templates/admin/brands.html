@@ -1,0 +1,42 @@
+{% extends "admin/_base.html" %}
+{% block content %}
+<h1 class="admin-h1">Brands</h1>
+<p class="admin-sub">Update each brand's description, store image, and the deck that gets emailed.</p>
+
+{% for b in brands %}
+<form method="POST" enctype="multipart/form-data" class="card">
+  <input type="hidden" name="brand_id" value="{{ b.id }}">
+  <h3>{{ b.name }}</h3>
+
+  <div class="grid-2">
+    <div class="field">
+      <label>Brand name</label>
+      <input type="text" name="name" value="{{ b.name }}">
+    </div>
+    <div class="field">
+      <label>Tagline</label>
+      <input type="text" name="tagline" value="{{ b.tagline }}">
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Description</label>
+    <textarea name="description">{{ b.description }}</textarea>
+  </div>
+
+  <div class="grid-2">
+    <div class="field">
+      <label>Store image {% if b.store_image_url %}(replace){% endif %}</label>
+      {% if b.store_image_url %}<img src="{{ b.store_image_url }}" class="thumb" style="margin-bottom:8px" alt="store">{% endif %}
+      <input type="file" name="store_image" accept="image/*">
+    </div>
+    <div class="field">
+      <label>Deck file (PDF or PPTX) {% if b.deck_filename %}— current: {{ b.deck_filename }}{% endif %}</label>
+      <input type="file" name="deck" accept=".pdf,.ppt,.pptx">
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn-dark btn-sm">Save {{ b.name }}</button>
+</form>
+{% endfor %}
+{% endblock %}

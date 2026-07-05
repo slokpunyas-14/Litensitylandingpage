@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Thank you — Litensity{% endblock %}
+
+{% block content %}
+<section class="section form-section">
+  <div class="container form-card center reveal">
+    <div class="check">✓</div>
+    <h1 class="form-title">Check your inbox</h1>
+    <p class="form-sub">
+      {% if brand %}The {{ brand }} deck is on its way to your email.{% else %}Your deck is on its way to your email.{% endif %}
+      If you don't see it in a couple of minutes, check your spam folder.
+    </p>
+    <a href="{{ url_for('home') }}" class="btn btn-dark">Back to home</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends "admin/_base.html" %}
+{% block content %}
+<h1 class="admin-h1">Page text</h1>
+<p class="admin-sub">Edit the words that appear on the public site. Changes go live on save.</p>
+
+<form method="POST">
+  <div class="card">
+    <h3>Hero (top of the page)</h3>
+    <div class="field">
+      <label>Hero title</label>
+      <input type="text" name="hero_title" value="{{ content.hero_title }}">
+    </div>
+    <div class="field">
+      <label>Hero subtitle</label>
+      <textarea name="hero_subtitle">{{ content.hero_subtitle }}</textarea>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>About Litensity</h3>
+    <div class="field">
+      <label>Section title</label>
+      <input type="text" name="about_title" value="{{ content.about_title }}">
+    </div>
+    <div class="field">
+      <label>About text</label>
+      <textarea name="about_body" style="min-height:150px">{{ content.about_body }}</textarea>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Founders section</h3>
+    <div class="field">
+      <label>Section title</label>
+      <input type="text" name="founders_title" value="{{ content.founders_title }}">
+    </div>
+    <div class="field">
+      <label>Intro line</label>
+      <input type="text" name="founders_intro" value="{{ content.founders_intro }}">
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Company &amp; contact</h3>
+    <div class="field">
+      <label>Legal company name (shown in footer)</label>
+      <input type="text" name="company_legal_name" value="{{ content.company_legal_name }}">
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label>Contact section title</label>
+        <input type="text" name="contact_title" value="{{ content.contact_title }}">
+      </div>
+      <div class="field">
+        <label>Contact intro line</label>
+        <input type="text" name="contact_intro" value="{{ content.contact_intro }}">
+      </div>
+    </div>
+    <div class="field">
+      <label>Address</label>
+      <textarea name="contact_address" style="min-height:70px">{{ content.contact_address }}</textarea>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label>Phone</label>
+        <input type="text" name="contact_phone" value="{{ content.contact_phone }}">
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input type="text" name="contact_email" value="{{ content.contact_email }}">
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label>LinkedIn URL</label>
+        <input type="url" name="contact_linkedin" value="{{ content.contact_linkedin }}" placeholder="https://…">
+      </div>
+      <div class="field">
+        <label>Instagram URL</label>
+        <input type="url" name="contact_instagram" value="{{ content.contact_instagram }}" placeholder="https://…">
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label>Facebook URL</label>
+        <input type="url" name="contact_facebook" value="{{ content.contact_facebook }}" placeholder="https://…">
+      </div>
+      <div class="field">
+        <label>WhatsApp link</label>
+        <input type="text" name="contact_whatsapp" value="{{ content.contact_whatsapp }}" placeholder="https://wa.me/91…">
+      </div>
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn-dark">Save changes</button>
+</form>
+{% endblock %}

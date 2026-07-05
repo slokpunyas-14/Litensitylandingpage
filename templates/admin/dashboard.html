@@ -1,0 +1,32 @@
+{% extends "admin/_base.html" %}
+{% block content %}
+<h1 class="admin-h1">Dashboard</h1>
+<p class="admin-sub">Manage everything that appears on the website from here.</p>
+
+<div class="stat-grid">
+  <div class="stat"><div class="stat-num">{{ stats.leads }}</div><div class="stat-label">Leads captured</div></div>
+  <div class="stat"><div class="stat-num">{{ stats.brands }}</div><div class="stat-label">Brands</div></div>
+  <div class="stat"><div class="stat-num">{{ stats.founders }}</div><div class="stat-label">Founders</div></div>
+</div>
+
+<div class="card">
+  <h3>Recent deck requests</h3>
+  {% if recent %}
+  <table class="data-table">
+    <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Brand</th><th>When</th></tr></thead>
+    <tbody>
+      {% for l in recent %}
+      <tr>
+        <td>{{ l.name }}</td><td>{{ l.email }}</td><td>{{ l.phone }}</td>
+        <td>{{ l.brand_requested }}</td>
+        <td>{{ l.created_at.strftime('%d %b, %H:%M') }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p style="margin-top:16px"><a href="{{ url_for('admin_leads') }}" class="btn btn-ghost btn-sm">See all leads →</a></p>
+  {% else %}
+  <p class="muted">No leads yet. They'll show up here the moment someone requests a deck.</p>
+  {% endif %}
+</div>
+{% endblock %}

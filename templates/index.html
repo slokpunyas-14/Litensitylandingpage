@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% block body_class %}home{% endblock %}
+
+{% block content %}
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="hero-inner reveal">
+    <p class="eyebrow">Food &amp; Beverage · India</p>
+    <h1 class="hero-title">{{ c.hero_title or "Litensity Foods & Beverages" }}</h1>
+    <p class="hero-sub">{{ c.hero_subtitle }}</p>
+    <div class="hero-actions">
+      <a href="#brands" class="btn btn-dark">Explore our brands</a>
+      <a href="#decks" class="btn btn-ghost">Request a deck</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="section about" id="about">
+  <div class="container narrow reveal">
+    <p class="section-label">01 — Who we are</p>
+    <h2 class="section-title">{{ c.about_title or "About Litensity" }}</h2>
+    <p class="lead">{{ c.about_body }}</p>
+  </div>
+</section>
+
+<!-- ===================== BRANDS ===================== -->
+<section class="section brands" id="brands">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="section-label">02 — Our brands</p>
+      <h2 class="section-title">Two brands, one standard.</h2>
+    </div>
+
+    {% for b in brands %}
+    <article class="brand-row reveal {% if loop.index0 % 2 == 1 %}brand-row--flip{% endif %}">
+      <div class="brand-media">
+        {% if b.store_image_url %}
+          <img src="{{ b.store_image_url }}" alt="{{ b.name }} store" loading="lazy">
+        {% else %}
+          <div class="placeholder">Store image — add in admin</div>
+        {% endif %}
+      </div>
+      <div class="brand-text">
+        <h3 class="brand-name">{{ b.name }}</h3>
+        <p class="brand-tagline">{{ b.tagline }}</p>
+        <p class="brand-desc">{{ b.description }}</p>
+        <a href="{{ url_for('deck_request', slug=b.slug) }}" class="btn btn-dark btn-sm">
+          View {{ b.name }} deck →
+        </a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ===================== FOUNDERS ===================== -->
+<section class="section founders" id="founders">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="section-label">03 — Leadership</p>
+      <h2 class="section-title">{{ c.founders_title or "The Founders" }}</h2>
+      {% if c.founders_intro %}<p class="section-intro">{{ c.founders_intro }}</p>{% endif %}
+    </div>
+
+    {% if founders %}
+    <div class="founder-grid">
+      {% for f in founders %}
+      <article class="founder-card reveal">
+        <div class="founder-photo">
+          {% if f.image_url %}
+            <img src="{{ f.image_url }}" alt="{{ f.name }}" loading="lazy">
+          {% else %}
+            <div class="placeholder placeholder--sm">Photo</div>
+          {% endif %}
+        </div>
+        <h3 class="founder-name">{{ f.name }}</h3>
+        {% if f.title %}<p class="founder-title">{{ f.title }}</p>{% endif %}
+        {% if f.bio %}<p class="founder-bio">{{ f.bio }}</p>{% endif %}
+        {% if f.linkedin_url %}
+          <a href="{{ f.linkedin_url }}" target="_blank" rel="noopener" class="btn btn-linkedin btn-sm">
+            Connect on LinkedIn
+          </a>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+      <p class="muted center">Founders will appear here once added in the admin panel.</p>
+    {% endif %}
+  </div>
+</section>
+
+<!-- ===================== DECK CTA ===================== -->
+<section class="section decks" id="decks">
+  <div class="container narrow center reveal">
+    <p class="section-label">04 — Investor &amp; partner decks</p>
+    <h2 class="section-title">Get the full story.</h2>
+    <p class="section-intro">Choose a brand and we'll send the deck straight to your inbox.</p>
+    <div class="deck-choices">
+      {% for b in brands %}
+      <a href="{{ url_for('deck_request', slug=b.slug) }}" class="deck-choice">
+        <span class="deck-choice-name">{{ b.name }}</span>
+        <span class="deck-choice-arrow">→</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="section contact" id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="section-label">05 — Contact</p>
+      <h2 class="section-title">{{ c.contact_title or "Get in touch" }}</h2>
+      {% if c.contact_intro %}<p class="section-intro">{{ c.contact_intro }}</p>{% endif %}
+    </div>
+
+    <div class="contact-grid reveal">
+      <div class="contact-details">
+        {% if site.contact_address %}
+        <div class="contact-item">
+          <span class="contact-key">Address</span>
+          <p>{{ site.contact_address }}</p>
+        </div>
+        {% endif %}
+        {% if site.contact_phone %}
+        <div class="contact-item">
+          <span class="contact-key">Phone</span>
+          <p><a href="tel:{{ site.contact_phone }}">{{ site.contact_phone }}</a></p>
+        </div>
+        {% endif %}
+        {% if site.contact_email %}
+        <div class="contact-item">
+          <span class="contact-key">Email</span>
+          <p><a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></p>
+        </div>
+        {% endif %}
+
+        {% if site.contact_linkedin or site.contact_instagram or site.contact_facebook or site.contact_whatsapp %}
+        <div class="social-row">
+          {% if site.contact_linkedin %}<a href="{{ site.contact_linkedin }}" target="_blank" rel="noopener" class="social-chip">LinkedIn</a>{% endif %}
+          {% if site.contact_instagram %}<a href="{{ site.contact_instagram }}" target="_blank" rel="noopener" class="social-chip">Instagram</a>{% endif %}
+          {% if site.contact_facebook %}<a href="{{ site.contact_facebook }}" target="_blank" rel="noopener" class="social-chip">Facebook</a>{% endif %}
+          {% if site.contact_whatsapp %}<a href="{{ site.contact_whatsapp }}" target="_blank" rel="noopener" class="social-chip">WhatsApp</a>{% endif %}
+        </div>
+        {% endif %}
+      </div>
+
+      {% if site.contact_address %}
+      <div class="contact-map">
+        <iframe
+          title="Litensity location"
+          src="https://www.google.com/maps?q={{ site.contact_address | urlencode }}&output=embed"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

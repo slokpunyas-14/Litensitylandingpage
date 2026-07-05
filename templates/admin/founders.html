@@ -1,0 +1,47 @@
+{% extends "admin/_base.html" %}
+{% block content %}
+<h1 class="admin-h1">Founders</h1>
+<p class="admin-sub">Add founders with a photo, bio, and LinkedIn link. Lower "order" numbers show first.</p>
+
+<!-- Add new -->
+<form method="POST" enctype="multipart/form-data" class="card">
+  <h3>Add a founder</h3>
+  <div class="grid-2">
+    <div class="field"><label>Name</label><input type="text" name="name" required></div>
+    <div class="field"><label>Title / role</label><input type="text" name="title" placeholder="Co-founder & CEO"></div>
+  </div>
+  <div class="field"><label>Bio</label><textarea name="bio"></textarea></div>
+  <div class="grid-2">
+    <div class="field"><label>LinkedIn URL</label><input type="url" name="linkedin_url" placeholder="https://linkedin.com/in/…"></div>
+    <div class="field"><label>Order</label><input type="number" name="sort_order" value="0"></div>
+  </div>
+  <div class="field"><label>Photo</label><input type="file" name="image" accept="image/*"></div>
+  <button type="submit" class="btn btn-dark btn-sm">Add founder</button>
+</form>
+
+<!-- Existing -->
+{% for f in founders %}
+<form method="POST" enctype="multipart/form-data" class="card">
+  <input type="hidden" name="founder_id" value="{{ f.id }}">
+  <div style="display:flex;gap:16px;align-items:center;margin-bottom:14px">
+    {% if f.image_url %}<img src="{{ f.image_url }}" class="thumb" style="border-radius:50%" alt="{{ f.name }}">{% endif %}
+    <h3 style="margin:0">{{ f.name }}</h3>
+  </div>
+  <div class="grid-2">
+    <div class="field"><label>Name</label><input type="text" name="name" value="{{ f.name }}" required></div>
+    <div class="field"><label>Title / role</label><input type="text" name="title" value="{{ f.title }}"></div>
+  </div>
+  <div class="field"><label>Bio</label><textarea name="bio">{{ f.bio }}</textarea></div>
+  <div class="grid-2">
+    <div class="field"><label>LinkedIn URL</label><input type="url" name="linkedin_url" value="{{ f.linkedin_url }}"></div>
+    <div class="field"><label>Order</label><input type="number" name="sort_order" value="{{ f.sort_order }}"></div>
+  </div>
+  <div class="field"><label>Replace photo</label><input type="file" name="image" accept="image/*"></div>
+  <div class="inline-form">
+    <button type="submit" class="btn btn-dark btn-sm">Save</button>
+    <button type="submit" name="action" value="delete" class="btn btn-danger btn-sm"
+            onclick="return confirm('Remove {{ f.name }}?')">Delete</button>
+  </div>
+</form>
+{% endfor %}
+{% endblock %}

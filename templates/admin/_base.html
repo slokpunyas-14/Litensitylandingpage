@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Admin — Litensity{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="admin-body">
+  {% block topbar %}
+  <div class="admin-top">
+    <div class="admin-top-inner">
+      <a href="{{ url_for('admin_dashboard') }}" class="brandmark">Litensity · Admin</a>
+      <nav class="admin-nav">
+        <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('admin_content') }}">Page text</a>
+        <a href="{{ url_for('admin_brands') }}">Brands</a>
+        <a href="{{ url_for('admin_founders') }}">Founders</a>
+        <a href="{{ url_for('admin_leads') }}">Leads</a>
+        <a href="{{ url_for('home') }}" target="_blank">View site ↗</a>
+        <a href="{{ url_for('admin_logout') }}">Log out</a>
+      </nav>
+    </div>
+  </div>
+  {% endblock %}
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="admin-wrap" style="padding-bottom:0">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <main class="admin-wrap">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Request the {{ brand.name }} deck — Litensity{% endblock %}
+
+{% block content %}
+<section class="section form-section">
+  <div class="container form-card reveal">
+    <a href="{{ url_for('home') }}#decks" class="back-link">← Back</a>
+    <p class="section-label">{{ brand.name }}</p>
+    <h1 class="form-title">Where should we send the deck?</h1>
+    <p class="form-sub">Enter your details and the {{ brand.name }} deck lands in your inbox right away.</p>
+
+    <form method="POST" action="{{ url_for('deck_submit', slug=brand.slug) }}" class="lead-form">
+      <label>
+        <span>Full name</span>
+        <input type="text" name="name" required autocomplete="name" placeholder="Your name">
+      </label>
+      <label>
+        <span>Email address</span>
+        <input type="email" name="email" required autocomplete="email" placeholder="you@company.com">
+      </label>
+      <label>
+        <span>Phone number</span>
+        <input type="tel" name="phone" required autocomplete="tel" placeholder="+91 ">
+      </label>
+      <button type="submit" class="btn btn-dark btn-block">Send me the deck</button>
+      <p class="form-fineprint">We'll only use your details to share this deck and follow up.</p>
+    </form>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>{% block title %}Litensity Foods & Beverages{% endblock %}</title>
+  <meta name="description" content="Litensity Foods & Beverages — a house of F&B brands including BIGGUYS and DCube Desserts Cafe.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  {% block nav %}
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="{{ url_for('home') }}" class="brandmark">Litensity</a>
+      <nav class="nav-links">
+        <a href="{{ url_for('home') }}#about">About</a>
+        <a href="{{ url_for('home') }}#brands">Brands</a>
+        <a href="{{ url_for('home') }}#founders">Founders</a>
+        <a href="{{ url_for('home') }}#contact">Contact</a>
+        <a href="{{ url_for('home') }}#decks" class="nav-cta">View decks</a>
+      </nav>
+    </div>
+  </header>
+  {% endblock %}
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-wrap">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+
+  {% block footer %}
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <span class="brandmark">Litensity</span>
+          <p>{{ site.company_legal_name or "Litensity Foods & Beverages Private Limited" }}</p>
+          <p class="muted">Master franchise partner — BIGGUYS (Andhra Pradesh) · Home of DCube Desserts Cafe</p>
+        </div>
+        <div class="footer-contact">
+          {% if site.contact_address %}<p>{{ site.contact_address }}</p>{% endif %}
+          {% if site.contact_phone %}<p><a href="tel:{{ site.contact_phone }}">{{ site.contact_phone }}</a></p>{% endif %}
+          {% if site.contact_email %}<p><a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></p>{% endif %}
+        </div>
+      </div>
+      <p class="footer-copy muted">© {{ current_year }} {{ site.company_legal_name or "Litensity" }}. All rights reserved.</p>
+    </div>
+  </footer>
+  {% endblock %}
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
